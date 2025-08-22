@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Summer Bucket List - B2 Students</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Fredoka', cursive;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 10px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .header {
+            background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .header h1 {
+            color: white;
+            font-size: 2em;
+            font-weight: 600;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+        }
+        
+        .user-controls {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 15px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .user-select {
+            background: rgba(255,255,255,0.9);
+            border: none;
+            border-radius: 25px;
+            padding: 8px 15px;
+            font-family: inherit;
+            font-size: 14px;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .user-select:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255,255,255,0.3);
+        }
+        
+        .btn {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-family: inherit;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+        
+        .level-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 6px 12px;
+            border-radius: 20px;
+            color: white;
+            font-weight: 500;
+            border: 1px solid rgba(255,255,255,0.3);
+            font-size: 14px;
+        }
+        
+        .content {
+            padding: 20px;
+        }
+        
+        .current-user {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .current-user h2 {
+            color: #2c3e50;
+            font-size: 1.3em;
+            margin-bottom: 5px;
+        }
+        
+        .checklist {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+        }
+        
+        .category {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .category h3 {
+            color: #2c3e50;
+            font-size: 1.1em;
+            margin-bottom: 12px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .travel { border-left: 5px solid #e74c3c; }
+        .culture { border-left: 5px solid #9b59b6; }
+        .learning { border-left: 5px solid #3498db; }
+        .social { border-left: 5px solid #2ecc71; }
+        .creative { border-left: 5px solid #f39c12; }
+        .wellness { border-left: 5px solid #1abc9c; }
+        
+        .item {
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+        
+        .item:hover {
+            background: rgba(0,0,0,0.05);
+            border-color: #ddd;
+        }
+        
+        .item.completed {
+            background: #d4edda;
+            border-color: #c3e6cb;
+        }
+        
+        .item.completed .text {
+            text-decoration: line-through;
+            color: #155724;
+        }
+        
+        .item-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .checkbox {
+            width: 18px;
+            height: 18px;
+            border: 2px solid #ddd;
+            border-radius: 50%;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+        
+        .item.completed .checkbox {
+            background: #28a745;
+            border-color: #28a745;
+        }
+        
+        .checkbox::after {
+            content: '✓';
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .item.completed .checkbox::after {
+            opacity: 1;
+        }
+        
+        .text {
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1.4;
+            flex: 1;
+        }
+        
+        .note-btn {
+            background: #17a2b8;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 4px 8px;
+            font-size: 12px;
+            cursor: pointer;
+            margin-left: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .note-btn:hover {
+            background: #138496;
+            transform: scale(1.05);
+        }
+        
+        .note-btn.has-note {
+            background: #fd7e14;
+        }
+        
+        .note-section {
+            margin-top: 8px;
+            display: none;
+        }
+        
+        .note-section.active {
+            display: block;
+        }
+        
+        .note-textarea {
+            width: 100%;
+            min-height: 60px;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 13px;
+            resize: vertical;
+        }
+        
+        .note-textarea:focus {
+            outline: none;
+            border-color: #17a2b8;
+            box-shadow: 0 0 0 2px rgba(23, 162, 184, 0.25);
+        }
+        
+        .note-controls {
+            display: flex;
+            gap: 5px;
+            margin-top: 5px;
+        }
+        
+        .note-save, .note-cancel {
+            padding: 4px 8px;
+            border: none;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        
+        .note-save {
+            background: #28a745;
+            color: white;
+        }
+        
+        .note-cancel {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .progress-bar {
+            background: #e9ecef;
+            border-radius: 10px;
+            height: 18px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 500;
+            font-size: 12px;
+        }
+        
+        .stats {
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto;
+            padding: 20px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+        }
+        
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close:hover {
+            color: black;
+        }
+        
+        .modal input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+        
+        .data-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+        
+        .export-btn, .import-btn {
+            background: #6f42c1;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-family: inherit;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .export-btn:hover, .import-btn:hover {
+            background: #5a359a;
+            transform: translateY(-2px);
+        }
+        
+        #importFile {
+            display: none;
+        }
+        
+        .sun {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 30px;
+            height: 30px;
+            background: #feca57;
+            border-radius: 50%;
+            animation: spin 20s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 5px;
+                border-radius: 15px;
+            }
+            
+            .header {
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 1.5em;
+            }
+            
+            .content {
+                padding: 15px;
+            }
+            
+            .checklist {
+                grid-template-columns: 1fr;
+            }
+            
+            .user-controls {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .level-badge {
+                position: static;
+                display: inline-block;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="sun"></div>
+            <div class="level-badge">B2 Level</div>
+            <h1>🌞 Summer Bucket List 🌊</h1>
+            
+            <div class="user-controls">
+                <select id="userSelect" class="user-select">
+                    <option value="">Select Student</option>
+                </select>
+                <button onclick="showAddUserModal()" class="btn">+ Add Student</button>
+                <button onclick="deleteCurrentUser()" class="btn">Delete Student</button>
+                <button onclick="exportData()" class="export-btn">📤 Export</button>
+                <button onclick="importData()" class="import-btn">📥 Import</button>
+                <input type="file" id="importFile" accept=".json" onchange="handleImport(event)">
+            </div>
+        </div>
+        
+        <div class="content">
+            <div id="userContent" style="display: none;">
+                <div class="current-user">
+                    <h2 id="currentUserName">Select a student to begin</h2>
+                    <div class="stats">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressBar">0% Complete</div>
+                        </div>
+                        <p><span id="completedCount">0</span> out of <span id="totalCount">42</span> activities completed!</p>
+                    </div>
+                </div>
+                
+                <div class="checklist">
+                    <div class="category travel">
+                        <h3>🏖️ Travel & Adventure</h3>
+                        <div class="item" data-id="travel-1">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Take a weekend getaway to a nearby city</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item" data-id="travel-2">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Go on a hiking expedition in the mountains</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item" data-id="travel-3">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Explore a historical landmark or castle</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item" data-id="travel-4">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Try camping under the stars</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item" data-id="travel-5">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Visit a foreign country or region</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item" data-id="travel-6">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Take a road trip with friends</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item" data-id="travel-7">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Go island hopping or beach exploring</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="category culture">
+                        <h3>🎭 Culture & Arts</h3>
+                        <div class="item" data-id="culture-1">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Attend a music festival or concert</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item" data-id="culture-2">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Visit art galleries and museums</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item" data-id="culture-3">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Watch an outdoor theater performance</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item" data-id="culture-4">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Explore local cultural traditions</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item" data-id="culture-5">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Attend a film festival or cinema event</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item" data-id="culture-6">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Try traditional cuisine from different cultures</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="category learning">
+                        <h3>📚 Learning & Growth</h3>
+                        <div class="item" data-id="learning-1">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Read 5 books in English</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item" data-id="learning-2">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Take an online course in your field of interest</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item" data-id="learning-3">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Learn a new skill (cooking, programming, etc.)</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item" data-id="learning-4">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Practice speaking English with native speakers</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item" data-id="learning-5">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Attend workshops or masterclasses</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item" data-id="learning-6">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Start a language exchange partnership</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item" data-id="learning-7">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Write in an English journal daily</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="category social">
+                        <h3>👥 Social & Networking</h3>
+                        <div class="item" data-id="social-1">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Host a dinner party for friends</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item" data-id="social-2">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Join a sports club or team</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item" data-id="social-3">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Volunteer for a local charity or cause</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item" data-id="social-4">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Attend networking events in your field</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item" data-id="social-5">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Organize a group activity or meetup</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item" data-id="social-6">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Reconnect with old friends</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="category creative">
+                        <h3>🎨 Creative Projects</h3>
+                        <div class="item" data-id="creative-1">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Start a photography project or portfolio</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item" data-id="creative-2">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Write short stories or poetry</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item" data-id="creative-3">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Create art (painting, drawing, crafts)</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item" data-id="creative-4">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Start a blog or vlog about your experiences</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item" data-id="creative-5">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Learn to play a musical instrument</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item" data-id="creative-6">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Design and create something unique</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="category wellness">
+                        <h3>💪 Health & Wellness</h3>
+                        <div class="item" data-id="wellness-1">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Try a new sport or physical activity</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item" data-id="wellness-2">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Practice meditation or mindfulness</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item" data-id="wellness-3">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Establish a consistent exercise routine</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item" data-id="wellness-4">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Try healthy cooking and meal planning</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item" data-id="wellness-5">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Take up yoga or pilates classes</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item" data-id="wellness-6">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Focus on improving sleep quality</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item" data-id="wellness-7">
+                            <div class="item-header">
+                                <div class="checkbox"></div>
+                                <div class="text">Spend time in nature regularly</div>
+                                <button class="note-btn" onclick="toggleNote(this)">📝</button>
+                            </div>
+                            <div class="note-section">
+                                <textarea class="note-textarea" placeholder="Add your notes here..."></textarea>
+                                <div class="note-controls">
+                                    <button class="note-save" onclick="saveNote(this)">Save</button>
+                                    <button class="note-cancel" onclick="cancelNote(this)">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="noUserMessage" style="text-align: center; padding: 40px; color: #6c757d;">
+                <h3>👋 Welcome!</h3>
+                <p>Please select a student or add a new one to begin tracking their summer bucket list.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add User Modal -->
+    <div id="userModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Add New Student</h2>
+            <input type="text" id="userNameInput" placeholder="Enter student name" maxlength="50">
+            <button onclick="addUser()" class="btn" style="width: 100%; margin-top: 10px;">Add Student</button>
+        </div>
+    </div>
+
+    <script>
+        // Data storage in memory
+        let userData = {};
+        let currentUser = null;
+        
+        // Initialize the app
+        function init() {
+            loadUserSelect();
+            updateDisplay();
+        }
+        
+        // User management
+        function showAddUserModal() {
+            document.getElementById('userModal').style.display = 'block';
+            document.getElementById('userNameInput').focus();
+        }
+        
+        function closeModal() {
+            document.getElementById('userModal').style.display = 'none';
+            document.getElementById('userNameInput').value = '';
+        }
+        
+        function addUser() {
+            const name = document.getElementById('userNameInput').value.trim();
+            if (name && !userData[name]) {
+                userData[name] = {
+                    completed: {},
+                    notes: {}
+                };
+                loadUserSelect();
+                document.getElementById('userSelect').value = name;
+                switchUser(name);
+                closeModal();
+            } else if (userData[name]) {
+                alert('A student with this name already exists!');
+            } else {
+                alert('Please enter a valid name!');
+            }
+        }
+        
+        function deleteCurrentUser() {
+            if (currentUser && confirm(`Are you sure you want to delete ${currentUser}'s data?`)) {
+                delete userData[currentUser];
+                currentUser = null;
+                loadUserSelect();
+                updateDisplay();
+            }
+        }
+        
+        function loadUserSelect() {
+            const select = document.getElementById('userSelect');
+            select.innerHTML = '<option value="">Select Student</option>';
+            
+            Object.keys(userData).sort().forEach(name => {
+                const option = document.createElement('option');
+                option.value = name;
+                option.textContent = name;
+                select.appendChild(option);
+            });
+            
+            select.onchange = function() {
+                if (this.value) {
+                    switchUser(this.value);
+                } else {
+                    currentUser = null;
+                    updateDisplay();
+                }
+            };
+        }
+        
+        function switchUser(name) {
+            currentUser = name;
+            loadUserData();
+            updateDisplay();
+        }
+        
+        function loadUserData() {
+            if (!currentUser) return;
+            
+            const user = userData[currentUser];
+            
+            // Load completed items
+            document.querySelectorAll('.item').forEach(item => {
+                const id = item.dataset.id;
+                const isCompleted = user.completed[id] || false;
+                item.classList.toggle('completed', isCompleted);
+                
+                // Load notes
+                const textarea = item.querySelector('.note-textarea');
+                if (textarea && user.notes[id]) {
+                    textarea.value = user.notes[id];
+                    const noteBtn = item.querySelector('.note-btn');
+                    noteBtn.classList.add('has-note');
+                }
+            });
+            
+            updateProgress();
+        }
+        
+        function saveUserData() {
+            if (!currentUser) return;
+            
+            const user = userData[currentUser];
+            
+            // Save completed status
+            document.querySelectorAll('.item').forEach(item => {
+                const id = item.dataset.id;
+                user.completed[id] = item.classList.contains('completed');
+            });
+        }
+        
+        function updateDisplay() {
+            const userContent = document.getElementById('userContent');
+            const noUserMessage = document.getElementById('noUserMessage');
+            const currentUserName = document.getElementById('currentUserName');
+            
+            if (currentUser) {
+                userContent.style.display = 'block';
+                noUserMessage.style.display = 'none';
+                currentUserName.textContent = `${currentUser}'s Summer Bucket List`;
+            } else {
+                userContent.style.display = 'none';
+                noUserMessage.style.display = 'block';
+            }
+        }
+        
+        // Item management
+        function toggleItem(element) {
+            if (!currentUser) return;
+            
+            const item = element.closest('.item');
+            item.classList.toggle('completed');
+            saveUserData();
+            updateProgress();
+        }
+        
+        // Note management
+        function toggleNote(button) {
+            const item = button.closest('.item');
+            const noteSection = item.querySelector('.note-section');
+            const isActive = noteSection.classList.contains('active');
+            
+            // Close all other notes
+            document.querySelectorAll('.note-section.active').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            if (!isActive) {
+                noteSection.classList.add('active');
+                noteSection.querySelector('.note-textarea').focus();
+            }
+        }
+        
+        function saveNote(button) {
+            if (!currentUser) return;
+            
+            const item = button.closest('.item');
+            const textarea = item.querySelector('.note-textarea');
+            const noteBtn = item.querySelector('.note-btn');
+            const noteSection = item.querySelector('.note-section');
+            const id = item.dataset.id;
+            
+            const noteText = textarea.value.trim();
+            userData[currentUser].notes[id] = noteText;
+            
+            if (noteText) {
+                noteBtn.classList.add('has-note');
+            } else {
+                noteBtn.classList.remove('has-note');
+            }
+            
+            noteSection.classList.remove('active');
+        }
+        
+        function cancelNote(button) {
+            const item = button.closest('.item');
+            const noteSection = item.querySelector('.note-section');
+            const textarea = item.querySelector('.note-textarea');
+            const id = item.dataset.id;
+            
+            // Restore original value
+            if (currentUser && userData[currentUser].notes[id]) {
+                textarea.value = userData[currentUser].notes[id];
+            } else {
+                textarea.value = '';
+            }
+            
+            noteSection.classList.remove('active');
+        }
+        
+        // Progress tracking
+        function updateProgress() {
+            const items = document.querySelectorAll('.item');
+            const completedItems = document.querySelectorAll('.item.completed');
+            const totalCount = items.length;
+            const completedCount = completedItems.length;
+            const percentage = Math.round((completedCount / totalCount) * 100);
+            
+            document.getElementById('progressBar').style.width = percentage + '%';
+            document.getElementById('progressBar').textContent = percentage + '% Complete';
+            document.getElementById('completedCount').textContent = completedCount;
+            document.getElementById('totalCount').textContent = totalCount;
+        }
+        
+        // Data export/import
+        function exportData() {
+            if (Object.keys(userData).length === 0) {
+                alert('No data to export!');
+                return;
+            }
+            
+            const dataStr = JSON.stringify(userData, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'summer_bucket_list_data.json';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+        
+        function importData() {
+            document.getElementById('importFile').click();
+        }
+        
+        function handleImport(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    try {
+                        const importedData = JSON.parse(e.target.result);
+                        if (confirm('This will overwrite all existing data. Continue?')) {
+                            userData = importedData;
+                            currentUser = null;
+                            loadUserSelect();
+                            updateDisplay();
+                            alert('Data imported successfully!');
+                        }
+                    } catch (error) {
+                        alert('Error importing data: Invalid file format');
+                    }
+                };
+                reader.readAsText(file);
+            }
+            event.target.value = '';
+        }
+        
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', init);
+        
+        // Handle Enter key in user input
+        document.getElementById('userNameInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addUser();
+            }
+        });
+        
+        // Handle checkbox clicks
+        document.querySelectorAll('.item').forEach(item => {
+            const checkbox = item.querySelector('.checkbox');
+            checkbox.addEventListener('click', function(e) {
+                e.stopPropagation();
+                toggleItem(this);
+            });
+        });
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('userModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        };
+    </script>
+</body>
+</html>
